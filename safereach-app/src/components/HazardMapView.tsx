@@ -89,22 +89,22 @@ function buildLeafletHtml(params: {
       filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(120%) grayscale(30%);
     }
     .leaflet-control-zoom a {
-      background: #141416 !important;
-      color: #FFFFFF !important;
-      border: 1px solid #3F3F46 !important;
+      background: #121826 !important;
+      color: #F8FAFC !important;
+      border: 1px solid #263042 !important;
       font-weight: 700;
     }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: #141416 !important;
-      color: #FFFFFF !important;
-      border: 1px solid #3F3F46 !important;
+      background: #121826 !important;
+      color: #F8FAFC !important;
+      border: 1px solid #263042 !important;
     }
     .leaflet-control-attribution {
-      background: rgba(9, 9, 11, 0.86) !important;
-      color: #D4D4D8 !important;
+      background: rgba(11, 17, 32, 0.86) !important;
+      color: #94A3B8 !important;
     }
     .leaflet-control-attribution a {
-      color: #D4D4D8 !important;
+      color: #94A3B8 !important;
     }
     `
         : `
@@ -132,17 +132,17 @@ function buildLeafletHtml(params: {
       font-size: 13px;
       font-weight: 800;
       margin-bottom: 4px;
-      color: ${hc ? '#FFFFFF' : '#0F172A'};
+      color: ${hc ? '#F8FAFC' : '#0F172A'};
     }
     .sr-popup-meta {
       font-size: 12px;
       font-weight: 600;
       margin-bottom: 3px;
-      color: ${hc ? '#FCA5A5' : '#991B1B'};
+      color: ${hc ? '#F87171' : '#991B1B'};
     }
     .sr-popup-desc {
       font-size: 12px;
-      color: ${hc ? '#D4D4D8' : '#334155'};
+      color: ${hc ? '#94A3B8' : '#334155'};
     }
     .sr-closed-marker {
       width: 28px;
@@ -155,7 +155,7 @@ function buildLeafletHtml(params: {
       font-weight: 900;
       background: ${hc ? '#DC2626' : '#991B1B'};
       color: #FFFFFF;
-      border: 2px solid ${hc ? '#FCA5A5' : '#FFFFFF'};
+      border: 2px solid ${hc ? '#F87171' : '#FFFFFF'};
       box-shadow: 0 2px 6px rgba(0,0,0,0.4);
     }
   </style>
@@ -215,16 +215,16 @@ function buildLeafletHtml(params: {
       (DATA.zones || []).forEach(function (zone) {
         var isFlood = zone.hazardType === 'flood';
         var strokeColor = hc
-          ? (isFlood ? '#EF4444' : '#F59E0B')
+          ? (isFlood ? '#F87171' : '#FBBF24')
           : isFlood
           ? '#DC2626'
           : '#D97706';
         var fillColor = hc
-          ? (isFlood ? '#DC2626' : '#F59E0B')
+          ? (isFlood ? '#DC2626' : '#D97706')
           : isFlood
           ? '#EF4444'
           : '#F59E0B';
-        var badgeBg = hc ? (isFlood ? '#DC2626' : '#F59E0B') : strokeColor;
+        var badgeBg = hc ? (isFlood ? '#DC2626' : '#FBBF24') : strokeColor;
         var badgeText = hc ? (isFlood ? '#FFFFFF' : '#000000') : '#FFFFFF';
 
         var layer = L.geoJSON(zone.geojson, {
@@ -258,7 +258,7 @@ function buildLeafletHtml(params: {
       (DATA.roads || []).forEach(function (road) {
         if (road.polyline && road.polyline.length >= 2) {
           var line = L.polyline(road.polyline, {
-            color: hc ? '#EF4444' : '#991B1B',
+            color: hc ? '#F87171' : '#991B1B',
             weight: 5,
             opacity: 0.95,
             dashArray: '10, 8'
@@ -278,7 +278,7 @@ function buildLeafletHtml(params: {
           var marker = L.marker([road.coords.lat, road.coords.lng], { icon: icon }).addTo(map);
           var roadPopup =
             '<div class="sr-popup">' +
-            '<div class="sr-popup-badge" style="background:' + (hc ? '#DC2626' : '#991B1B') + ';color:#FFFFFF;border:1px solid ' + (hc ? '#EF4444' : '#991B1B') + ';">' +
+            '<div class="sr-popup-badge" style="background:' + (hc ? '#DC2626' : '#991B1B') + ';color:#FFFFFF;border:1px solid ' + (hc ? '#F87171' : '#991B1B') + ';">' +
             esc(road.statusLabel) +
             '</div>' +
             '<div class="sr-popup-title">' + esc(road.roadName) + '</div>' +
@@ -355,12 +355,12 @@ function buildOfflineSvgHtml(params: {
     return [Number(x.toFixed(1)), Number(y.toFixed(1))];
   };
 
-  const bg = hc ? '#09090B' : '#F1F5F9';
-  const gridColor = hc ? '#27272A' : '#CBD5E1';
+  const bg = hc ? '#0B1120' : '#F1F5F9';
+  const gridColor = hc ? '#1E293B' : '#CBD5E1';
   const riverColor = hc ? '#38BDF8' : '#93C5FD';
-  const textPrimary = hc ? '#FFFFFF' : '#0F172A';
-  const pillBg = hc ? '#141416' : '#FFFFFF';
-  const pillBorder = hc ? '#3F3F46' : '#0F172A';
+  const textPrimary = hc ? '#F8FAFC' : '#0F172A';
+  const pillBg = hc ? '#121826' : '#FFFFFF';
+  const pillBorder = hc ? '#263042' : '#0F172A';
 
   // Render subtle schematic river curving through the first flood zone (or across center).
   const firstFlood = zones.find((z) => z.hazardType === 'flood');
@@ -384,8 +384,8 @@ function buildOfflineSvgHtml(params: {
       const isFlood = zone.hazardType === 'flood';
       const stroke = hc
         ? isFlood
-          ? '#EF4444'
-          : '#F59E0B'
+          ? '#F87171'
+          : '#FBBF24'
         : isFlood
           ? '#DC2626'
           : '#D97706';
@@ -429,7 +429,7 @@ function buildOfflineSvgHtml(params: {
     .map((road) => {
       const pts = road.polyline.map(([lat, lng]) => project(lat, lng));
       const [mx, my] = project(road.coords.lat, road.coords.lng);
-      const stroke = hc ? '#EF4444' : '#991B1B';
+      const stroke = hc ? '#F87171' : '#991B1B';
       const markerBg = hc ? '#DC2626' : '#991B1B';
       const markerText = '#FFFFFF';
       const roadLabel = escapeXml(truncateLabel(road.roadName, 26));
@@ -451,7 +451,7 @@ function buildOfflineSvgHtml(params: {
 
       return `
         ${polylineSvg}
-        <circle cx="${mx}" cy="${my}" r="11" fill="${markerBg}" stroke="${hc ? '#FCA5A5' : '#FFFFFF'}" stroke-width="2" />
+        <circle cx="${mx}" cy="${my}" r="11" fill="${markerBg}" stroke="${hc ? '#F87171' : '#FFFFFF'}" stroke-width="2" />
         <line x1="${(mx - 4).toFixed(1)}" y1="${(my - 4).toFixed(1)}" x2="${(mx + 4).toFixed(1)}" y2="${(my + 4).toFixed(1)}" stroke="${markerText}" stroke-width="2.2" stroke-linecap="round" />
         <line x1="${(mx + 4).toFixed(1)}" y1="${(my - 4).toFixed(1)}" x2="${(mx - 4).toFixed(1)}" y2="${(my + 4).toFixed(1)}" stroke="${markerText}" stroke-width="2.2" stroke-linecap="round" />
         <rect
@@ -470,7 +470,7 @@ function buildOfflineSvgHtml(params: {
           text-anchor="middle"
           font-size="10.5"
           font-weight="700"
-          fill="${hc ? '#FCA5A5' : '#991B1B'}"
+          fill="${hc ? '#F87171' : '#991B1B'}"
         >${roadLabel || escapeXml(roadClosedLabel)}</text>
       `;
     })
@@ -506,12 +506,12 @@ function buildOfflineSvgHtml(params: {
   <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${safeAreaName} ${safeSavedBadge}">
     <defs>
       <pattern id="floodHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="8" height="8" fill="${hc ? 'rgba(239,68,68,0.26)' : 'rgba(220,38,38,0.16)'}" />
-        <line x1="0" y1="0" x2="0" y2="8" stroke="${hc ? '#EF4444' : '#DC2626'}" stroke-width="1.5" />
+        <rect width="8" height="8" fill="${hc ? 'rgba(220,38,38,0.26)' : 'rgba(220,38,38,0.16)'}" />
+        <line x1="0" y1="0" x2="0" y2="8" stroke="${hc ? '#F87171' : '#DC2626'}" stroke-width="1.5" />
       </pattern>
       <pattern id="landslideHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-        <rect width="8" height="8" fill="${hc ? 'rgba(245,158,11,0.22)' : 'rgba(217,119,6,0.18)'}" />
-        <line x1="0" y1="0" x2="0" y2="8" stroke="${hc ? '#F59E0B' : '#D97706'}" stroke-width="1.5" />
+        <rect width="8" height="8" fill="${hc ? 'rgba(217,119,6,0.22)' : 'rgba(217,119,6,0.18)'}" />
+        <line x1="0" y1="0" x2="0" y2="8" stroke="${hc ? '#FBBF24' : '#D97706'}" stroke-width="1.5" />
       </pattern>
     </defs>
 
@@ -542,7 +542,7 @@ function buildOfflineSvgHtml(params: {
 
     <!-- Bottom Offline Vector Map Badge -->
     <rect x="10" y="${H - 32}" width="232" height="22" rx="6" fill="${pillBg}" stroke="${pillBorder}" stroke-width="1" />
-    <text x="20" y="${H - 17}" font-size="10.5" font-weight="700" fill="${hc ? '#D4D4D8' : '#0F172A'}">${safeSavedBadge}</text>
+    <text x="20" y="${H - 17}" font-size="10.5" font-weight="700" fill="${hc ? '#94A3B8' : '#0F172A'}">${safeSavedBadge}</text>
   </svg>
 </body>
 </html>`;
@@ -662,12 +662,12 @@ export function HazardMapView({ data, height = 296 }: HazardMapViewProps) {
   };
 
   const badgeBg = isHighContrast
-    ? '#141416'
+    ? '#121826'
     : showOfflineVector
       ? '#1E293B'
       : '#0F172A';
-  const badgeText = '#FFFFFF';
-  const badgeBorder = isHighContrast ? '#3F3F46' : 'rgba(255,255,255,0.28)';
+  const badgeText = isHighContrast ? '#F8FAFC' : '#FFFFFF';
+  const badgeBorder = isHighContrast ? '#263042' : 'rgba(255,255,255,0.28)';
 
   return (
     <View
@@ -724,13 +724,13 @@ export function HazardMapView({ data, height = 296 }: HazardMapViewProps) {
           <CloudSlash
             size={14}
             weight="regular"
-            color={isHighContrast ? '#F59E0B' : '#FDE047'}
+            color={isHighContrast ? '#FBBF24' : '#FDE047'}
           />
         ) : (
           <MapTrifold
             size={14}
             weight="regular"
-            color={isHighContrast ? '#22C55E' : '#4ADE80'}
+            color={isHighContrast ? '#4ADE80' : '#4ADE80'}
           />
         )}
         <Text style={[styles.modeBadgeText, { color: badgeText }]}>

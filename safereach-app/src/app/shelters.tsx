@@ -267,15 +267,15 @@ export default function SheltersScreen() {
 
     const statusBg = isHighContrast
       ? isNearFull
-        ? '#F59E0B'
-        : '#22C55E'
+        ? '#FBBF24'
+        : '#4ADE80'
       : isNearFull
         ? colors.warningSoftBg
         : colors.safeSoftBg;
     const statusBorder = isHighContrast
       ? isNearFull
-        ? '#F59E0B'
-        : '#22C55E'
+        ? '#D97706'
+        : '#16A34A'
       : isNearFull
         ? '#FDE68A'
         : '#BBF7D0';
@@ -428,22 +428,22 @@ export default function SheltersScreen() {
               const isRevealed = revealedKey === facility.key;
               const badgeBg = isHighContrast
                 ? isRevealed
-                  ? '#FACC15'
-                  : '#18181B'
+                  ? '#F8FAFC'
+                  : '#1E293B'
                 : isRevealed
                   ? '#0F172A'
                   : '#F1F5F9';
               const badgeIconColor = isHighContrast
                 ? isRevealed
                   ? '#000000'
-                  : '#D4D4D8'
+                  : '#F8FAFC'
                 : isRevealed
                   ? '#FFFFFF'
                   : '#334155';
               const badgeBorder = isHighContrast
                 ? isRevealed
-                  ? '#FACC15'
-                  : '#3F3F46'
+                  ? '#F8FAFC'
+                  : '#263042'
                 : isRevealed
                   ? '#0F172A'
                   : '#E2E8F0';
@@ -713,9 +713,7 @@ export default function SheltersScreen() {
                   style={[
                     styles.clearLinkText,
                     {
-                      color: isHighContrast
-                        ? colors.border
-                        : colors.textPrimary,
+                      color: colors.textPrimary,
                     },
                   ]}
                 >
@@ -756,7 +754,7 @@ export default function SheltersScreen() {
                 hasActiveFilters
                   ? colors.primaryButtonText
                   : isHighContrast
-                    ? colors.border
+                    ? colors.textPrimary
                     : colors.textSecondary
               }
             />
@@ -787,7 +785,7 @@ export default function SheltersScreen() {
                   style={[
                     styles.filterCountBadgeText,
                     {
-                      color: isHighContrast ? '#FACC15' : '#0F172A',
+                      color: isHighContrast ? '#F8FAFC' : '#0F172A',
                     },
                   ]}
                 >
@@ -955,7 +953,7 @@ export default function SheltersScreen() {
                           : colors.card,
                         borderColor: checked
                           ? isHighContrast
-                            ? colors.border
+                            ? colors.borderStrong
                             : colors.textPrimary
                           : colors.border,
                         borderWidth: 1,
@@ -979,7 +977,7 @@ export default function SheltersScreen() {
                       <FacilityIcon
                         facilityKey={facilityKey}
                         size={18}
-                        color={isHighContrast ? '#FFFFFF' : '#334155'}
+                        color={isHighContrast ? '#F8FAFC' : '#334155'}
                       />
                     </View>
 
@@ -996,11 +994,7 @@ export default function SheltersScreen() {
                       <CheckSquare
                         size={24}
                         weight="fill"
-                        color={
-                          isHighContrast
-                            ? colors.border
-                            : colors.primaryButtonBg
-                        }
+                        color={colors.primaryButtonBg}
                       />
                     ) : (
                       <Square

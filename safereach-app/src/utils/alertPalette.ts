@@ -88,7 +88,7 @@ export function getAlertPalette(
     return {
       bg: colors.warningSoftBg,
       border: colors.warningBorder,
-      badgeBg: isHighContrast ? '#F59E0B' : colors.warning,
+      badgeBg: isHighContrast ? '#FBBF24' : colors.warning,
       badgeText: isHighContrast ? '#000000' : '#FFFFFF',
       accentText: colors.warningText,
     };
@@ -96,7 +96,7 @@ export function getAlertPalette(
   return {
     bg: colors.safeSoftBg,
     border: colors.safeBorder,
-    badgeBg: isHighContrast ? '#22C55E' : colors.safe,
+    badgeBg: isHighContrast ? '#4ADE80' : colors.safe,
     badgeText: isHighContrast ? '#000000' : '#FFFFFF',
     accentText: colors.safeText,
   };

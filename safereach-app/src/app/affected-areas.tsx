@@ -43,7 +43,7 @@ function getSoftAlertBorder(
   isHighContrast: boolean
 ): string {
   if (isHighContrast) {
-    return fallback;
+    return '#263042';
   }
   if (level === 3) {
     return '#FECACA';
@@ -194,9 +194,7 @@ export default function AffectedAreasScreen() {
           style={[
             styles.accentBar,
             {
-              backgroundColor: isHighContrast
-                ? colors.border
-                : palette.border,
+              backgroundColor: palette.border,
             },
           ]}
         />
@@ -293,7 +291,7 @@ export default function AffectedAreasScreen() {
             <MapPin
               size={16}
               weight="fill"
-              color={colors.danger}
+              color={isHighContrast ? colors.borderStrong : colors.danger}
             />
             <View style={styles.areaTextCol}>
               <Text
@@ -461,9 +459,7 @@ export default function AffectedAreasScreen() {
               style={[
                 styles.accentBar,
                 {
-                  backgroundColor: isHighContrast
-                    ? colors.border
-                    : colors.dangerBorder,
+                  backgroundColor: colors.dangerBorder,
                 },
               ]}
             />

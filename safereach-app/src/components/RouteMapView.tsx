@@ -75,22 +75,22 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
       filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(125%) grayscale(35%);
     }
     .leaflet-control-zoom a {
-      background: #141416 !important;
-      color: #FFFFFF !important;
-      border: 1px solid #3F3F46 !important;
+      background: #121826 !important;
+      color: #F8FAFC !important;
+      border: 1px solid #263042 !important;
       font-weight: 700;
     }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: #141416 !important;
-      color: #FFFFFF !important;
-      border: 1px solid #3F3F46 !important;
+      background: #121826 !important;
+      color: #F8FAFC !important;
+      border: 1px solid #263042 !important;
     }
     .leaflet-control-attribution {
-      background: rgba(9, 9, 11, 0.88) !important;
-      color: #D4D4D8 !important;
+      background: rgba(11, 17, 32, 0.88) !important;
+      color: #94A3B8 !important;
     }
     .leaflet-control-attribution a {
-      color: #D4D4D8 !important;
+      color: #94A3B8 !important;
     }
     `
         : `
@@ -117,12 +117,12 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
     .sr-popup-title {
       font-size: 13px;
       font-weight: 800;
-      color: ${hc ? '#FFFFFF' : '#0F172A'};
+      color: ${hc ? '#F8FAFC' : '#0F172A'};
     }
     .sr-popup-sub {
       font-size: 12px;
       margin-top: 2px;
-      color: ${hc ? '#D4D4D8' : '#475569'};
+      color: ${hc ? '#94A3B8' : '#475569'};
     }
     .sr-start-marker {
       width: 26px;
@@ -131,15 +131,15 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: ${hc ? '#141416' : '#0F172A'};
-      border: 2.5px solid ${hc ? '#FACC15' : '#FFFFFF'};
+      background: ${hc ? '#121826' : '#0F172A'};
+      border: 2.5px solid ${hc ? '#F8FAFC' : '#FFFFFF'};
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
     .sr-start-dot {
       width: 10px;
       height: 10px;
       border-radius: 999px;
-      background: ${hc ? '#FACC15' : '#38BDF8'};
+      background: ${hc ? '#F8FAFC' : '#38BDF8'};
     }
     .sr-closed-marker {
       width: 28px;
@@ -152,7 +152,7 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
       font-weight: 900;
       background: #DC2626;
       color: #FFFFFF;
-      border: 2px solid ${hc ? '#FCA5A5' : '#FFFFFF'};
+      border: 2px solid ${hc ? '#F87171' : '#FFFFFF'};
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
     .sr-shelter-marker {
@@ -162,9 +162,9 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: ${hc ? '#22C55E' : '#16A34A'};
+      background: ${hc ? '#4ADE80' : '#16A34A'};
       color: ${hc ? '#000000' : '#FFFFFF'};
-      border: 2px solid ${hc ? '#86EFAC' : '#FFFFFF'};
+      border: 2px solid ${hc ? '#16A34A' : '#FFFFFF'};
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
     }
   </style>
@@ -236,7 +236,7 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
         } catch (e) {}
       }
 
-      // 2. Verified safe detour route polyline (solid green, or bright yellow in High-Contrast)
+      // 2. Verified safe detour route polyline (solid green)
       if (DATA.safeRoutePolyline && DATA.safeRoutePolyline.length >= 2) {
         // Casing stroke for clear contrast against street tiles
         L.polyline(DATA.safeRoutePolyline, {
@@ -248,7 +248,7 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
         }).addTo(map);
 
         var safeLine = L.polyline(DATA.safeRoutePolyline, {
-          color: hc ? '#22C55E' : '#16A34A',
+          color: hc ? '#4ADE80' : '#16A34A',
           weight: 6,
           opacity: 1,
           lineCap: 'round',
@@ -257,7 +257,7 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
 
         var safePopup =
           '<div class="sr-popup">' +
-          '<div class="sr-popup-badge" style="background:' + (hc ? '#22C55E' : '#16A34A') + ';color:' + (hc ? '#000000' : '#FFFFFF') + ';border:1px solid ' + (hc ? '#22C55E' : '#16A34A') + ';">' +
+          '<div class="sr-popup-badge" style="background:' + (hc ? '#4ADE80' : '#16A34A') + ';color:' + (hc ? '#000000' : '#FFFFFF') + ';border:1px solid #16A34A;">' +
           esc(DATA.safeDetourLabel) +
           '</div>' +
           '<div class="sr-popup-title">' + esc(DATA.shelterName) + '</div>' +
@@ -283,7 +283,7 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
         ).addTo(map);
         var closedPopup =
           '<div class="sr-popup">' +
-          '<div class="sr-popup-badge" style="background:#DC2626;color:#FFFFFF;border:1px solid ' + (hc ? '#EF4444' : '#DC2626') + ';">' +
+          '<div class="sr-popup-badge" style="background:#DC2626;color:#FFFFFF;border:1px solid ' + (hc ? '#F87171' : '#DC2626') + ';">' +
           esc(DATA.roadClosedLabel) +
           '</div>' +
           '<div class="sr-popup-title">' + esc(DATA.blockedMarkerLabel) + '</div>' +
@@ -306,7 +306,7 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
         ).addTo(map);
         var startPopup =
           '<div class="sr-popup">' +
-          '<div class="sr-popup-badge" style="background:' + (hc ? '#18181B' : '#0F172A') + ';color:' + (hc ? '#FACC15' : '#FFFFFF') + ';border:1px solid ' + (hc ? '#3F3F46' : '#0F172A') + ';">' +
+          '<div class="sr-popup-badge" style="background:' + (hc ? '#1E293B' : '#0F172A') + ';color:' + (hc ? '#F8FAFC' : '#FFFFFF') + ';border:1px solid ' + (hc ? '#263042' : '#0F172A') + ';">' +
           esc(DATA.startPointLabel) +
           '</div>' +
           '<div class="sr-popup-title">' + esc(DATA.areaName) + '</div>' +
@@ -334,7 +334,7 @@ function buildRouteLeafletHtml(params: SerializedRoutePayload): string {
         ).addTo(map);
         var shelterPopup =
           '<div class="sr-popup">' +
-          '<div class="sr-popup-badge" style="background:' + (hc ? '#22C55E' : '#16A34A') + ';color:' + (hc ? '#000000' : '#FFFFFF') + ';border:1px solid ' + (hc ? '#22C55E' : '#16A34A') + ';">' +
+          '<div class="sr-popup-badge" style="background:' + (hc ? '#4ADE80' : '#16A34A') + ';color:' + (hc ? '#000000' : '#FFFFFF') + ';border:1px solid #16A34A;">' +
           esc(DATA.destinationShelterLabel) +
           '</div>' +
           '<div class="sr-popup-title">' + esc(DATA.shelterName) + '</div>' +
@@ -411,13 +411,13 @@ function buildOfflineRouteSvgHtml(
     return [Number(x.toFixed(1)), Number(y.toFixed(1))];
   };
 
-  const bg = hc ? '#09090B' : '#F1F5F9';
-  const gridColor = hc ? '#27272A' : '#CBD5E1';
-  const textPrimary = hc ? '#FFFFFF' : '#0F172A';
-  const pillBg = hc ? '#141416' : '#FFFFFF';
-  const pillBorder = hc ? '#3F3F46' : '#0F172A';
-  const safeStroke = hc ? '#22C55E' : '#16A34A';
-  const blockedStroke = hc ? '#EF4444' : '#DC2626';
+  const bg = hc ? '#0B1120' : '#F1F5F9';
+  const gridColor = hc ? '#1E293B' : '#CBD5E1';
+  const textPrimary = hc ? '#F8FAFC' : '#0F172A';
+  const pillBg = hc ? '#121826' : '#FFFFFF';
+  const pillBorder = hc ? '#263042' : '#0F172A';
+  const safeStroke = hc ? '#4ADE80' : '#16A34A';
+  const blockedStroke = hc ? '#F87171' : '#DC2626';
 
   const blockedPts = blockedRoutePolyline.map(([lat, lng]) =>
     project(lat, lng)
@@ -533,27 +533,27 @@ function buildOfflineRouteSvgHtml(
     <!-- Blocked Road / Flooded Bridge (dashed red) -->
     ${blockedLineSvg}
 
-    <!-- Verified Safe Detour Path (solid green / yellow in HC) -->
+    <!-- Verified Safe Detour Path (solid green) -->
     ${safeLineSvg}
 
     <!-- Blocked Bridge X Marker & Pill -->
-    <circle cx="${blockX}" cy="${blockY}" r="11" fill="#DC2626" stroke="${hc ? '#FCA5A5' : '#FFFFFF'}" stroke-width="2" />
+    <circle cx="${blockX}" cy="${blockY}" r="11" fill="#DC2626" stroke="${hc ? '#F87171' : '#FFFFFF'}" stroke-width="2" />
     <line x1="${(blockX - 4).toFixed(1)}" y1="${(blockY - 4).toFixed(1)}" x2="${(blockX + 4).toFixed(1)}" y2="${(blockY + 4).toFixed(1)}" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
     <line x1="${(blockX + 4).toFixed(1)}" y1="${(blockY - 4).toFixed(1)}" x2="${(blockX - 4).toFixed(1)}" y2="${(blockY + 4).toFixed(1)}" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
-    <rect x="${blockPillX.toFixed(1)}" y="${blockPillY.toFixed(1)}" width="${blockPillW.toFixed(1)}" height="21" rx="6" fill="${pillBg}" stroke="${hc ? '#EF4444' : '#DC2626'}" stroke-width="1.5" />
-    <text x="${(blockPillX + blockPillW / 2).toFixed(1)}" y="${(blockPillY + 14).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${hc ? '#FCA5A5' : '#991B1B'}">${blockedShort}</text>
+    <rect x="${blockPillX.toFixed(1)}" y="${blockPillY.toFixed(1)}" width="${blockPillW.toFixed(1)}" height="21" rx="6" fill="${pillBg}" stroke="${hc ? '#F87171' : '#DC2626'}" stroke-width="1.5" />
+    <text x="${(blockPillX + blockPillW / 2).toFixed(1)}" y="${(blockPillY + 14).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${hc ? '#F87171' : '#991B1B'}">${blockedShort}</text>
 
     <!-- Start Point Marker (You / Area Center) -->
-    <circle cx="${startX}" cy="${startY}" r="10" fill="${hc ? '#141416' : '#0F172A'}" stroke="${hc ? '#FACC15' : '#FFFFFF'}" stroke-width="2.5" />
-    <circle cx="${startX}" cy="${startY}" r="4" fill="${hc ? '#FACC15' : '#38BDF8'}" />
+    <circle cx="${startX}" cy="${startY}" r="10" fill="${hc ? '#121826' : '#0F172A'}" stroke="${hc ? '#F8FAFC' : '#FFFFFF'}" stroke-width="2.5" />
+    <circle cx="${startX}" cy="${startY}" r="4" fill="${hc ? '#F8FAFC' : '#38BDF8'}" />
     <rect x="${startPillX.toFixed(1)}" y="${startPillY.toFixed(1)}" width="${startPillW.toFixed(1)}" height="20" rx="6" fill="${pillBg}" stroke="${pillBorder}" stroke-width="1" />
     <text x="${(startPillX + startPillW / 2).toFixed(1)}" y="${(startPillY + 13.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${textPrimary}">${startLabel}</text>
 
     <!-- Destination Shelter Marker (Shield) -->
-    <rect x="${(destX - 13).toFixed(1)}" y="${(destY - 13).toFixed(1)}" width="26" height="26" rx="8" fill="${safeStroke}" stroke="${hc ? '#86EFAC' : '#FFFFFF'}" stroke-width="2" />
+    <rect x="${(destX - 13).toFixed(1)}" y="${(destY - 13).toFixed(1)}" width="26" height="26" rx="8" fill="${safeStroke}" stroke="${hc ? '#16A34A' : '#FFFFFF'}" stroke-width="2" />
     <path d="M ${destX} ${destY - 7} L ${destX + 6} ${destY - 4.5} L ${destX + 6} ${destY + 0.5} C ${destX + 6} ${destY + 4.5} ${destX + 3} ${destY + 7} ${destX} ${destY + 8} C ${destX - 3} ${destY + 7} ${destX - 6} ${destY + 4.5} ${destX - 6} ${destY + 0.5} L ${destX - 6} ${destY - 4.5} Z" fill="none" stroke="${hc ? '#000000' : '#FFFFFF'}" stroke-width="1.8" stroke-linejoin="round" />
     <rect x="${destPillX.toFixed(1)}" y="${destPillY.toFixed(1)}" width="${destPillW.toFixed(1)}" height="22" rx="6" fill="${pillBg}" stroke="${safeStroke}" stroke-width="1.5" />
-    <text x="${(destPillX + destPillW / 2).toFixed(1)}" y="${(destPillY + 14.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${hc ? '#86EFAC' : '#166534'}">${destLabel}</text>
+    <text x="${(destPillX + destPillW / 2).toFixed(1)}" y="${(destPillY + 14.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${hc ? '#4ADE80' : '#166534'}">${destLabel}</text>
 
     <!-- Top-Left Compass -->
     <rect x="10" y="10" width="26" height="26" rx="13" fill="${pillBg}" stroke="${pillBorder}" stroke-width="1" />
@@ -561,7 +561,7 @@ function buildOfflineRouteSvgHtml(
 
     <!-- Bottom Offline Route Map Badge -->
     <rect x="10" y="${H - 32}" width="${savedBadgeW.toFixed(1)}" height="22" rx="6" fill="${pillBg}" stroke="${pillBorder}" stroke-width="1" />
-    <text x="20" y="${H - 17}" font-size="10.5" font-weight="700" fill="${hc ? '#D4D4D8' : '#0F172A'}">${safeSavedBadge}</text>
+    <text x="20" y="${H - 17}" font-size="10.5" font-weight="700" fill="${hc ? '#94A3B8' : '#0F172A'}">${safeSavedBadge}</text>
   </svg>
 </body>
 </html>`;
@@ -651,12 +651,12 @@ export function RouteMapView({ data, height = 276 }: RouteMapViewProps) {
   };
 
   const badgeBg = isHighContrast
-    ? '#141416'
+    ? '#121826'
     : showOfflineVector
       ? '#1E293B'
       : '#0F172A';
-  const badgeText = '#FFFFFF';
-  const badgeBorder = isHighContrast ? '#3F3F46' : 'rgba(255,255,255,0.28)';
+  const badgeText = isHighContrast ? '#F8FAFC' : '#FFFFFF';
+  const badgeBorder = isHighContrast ? '#263042' : 'rgba(255,255,255,0.28)';
 
   return (
     <View
@@ -712,13 +712,13 @@ export function RouteMapView({ data, height = 276 }: RouteMapViewProps) {
           <CloudSlash
             size={14}
             weight="regular"
-            color={isHighContrast ? '#F59E0B' : '#FDE047'}
+            color={isHighContrast ? '#FBBF24' : '#FDE047'}
           />
         ) : (
           <MapTrifold
             size={14}
             weight="regular"
-            color={isHighContrast ? '#22C55E' : '#4ADE80'}
+            color="#4ADE80"
           />
         )}
         <Text style={[styles.modeBadgeText, { color: badgeText }]}>

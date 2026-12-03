@@ -38,7 +38,7 @@ function getSoftAlertBorder(
   isHighContrast: boolean
 ): string {
   if (isHighContrast) {
-    return '#3F3F46';
+    return '#263042';
   }
   if (level === 3) {
     return '#FECACA';

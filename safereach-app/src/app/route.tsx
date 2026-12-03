@@ -127,11 +127,9 @@ export default function RouteToShelterScreen() {
     : isRedWarning
       ? colors.dangerSoftBg
       : colors.warningSoftBg;
-  const warningAccentBarColor = isHighContrast
-    ? colors.border
-    : isRedWarning
-      ? colors.dangerBorder
-      : colors.warningBorder;
+  const warningAccentBarColor = isRedWarning
+    ? colors.dangerBorder
+    : colors.warningBorder;
   const warningBorder = isHighContrast
     ? colors.border
     : isRedWarning
@@ -143,7 +141,7 @@ export default function RouteToShelterScreen() {
   const warningBadgeBg = isHighContrast
     ? isRedWarning
       ? '#DC2626'
-      : '#F59E0B'
+      : '#FBBF24'
     : isRedWarning
       ? colors.danger
       : colors.warning;
@@ -210,13 +208,7 @@ export default function RouteToShelterScreen() {
                 <Warning
                   size={16}
                   weight="fill"
-                  color={
-                    isHighContrast
-                      ? colors.border
-                      : isRedWarning
-                        ? colors.danger
-                        : colors.warning
-                  }
+                  color={isRedWarning ? colors.danger : colors.warning}
                 />
                 <Text
                   style={[styles.warningTitle, { color: colors.textPrimary }]}
